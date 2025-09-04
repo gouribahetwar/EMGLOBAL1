@@ -1,0 +1,266 @@
+body {
+  font-family: "Montserrat", sans-serif;
+  margin: 0 2px;
+}
+
+.hero-section {
+  background: linear-gradient(
+    90deg,
+    rgba(31, 41, 55, 1) 0%,
+    rgba(31, 41, 55, 1) 50%,
+    rgba(16, 185, 129, 1) 95%
+  );
+  padding: 110px 80px;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left text+buttons | right images */
+  flex-wrap: wrap;
+  margin: auto;
+}
+
+.inner-cont {
+  width: 50%;
+}
+
+.hero-section h1 {
+  font-size: 65px;
+  margin-bottom: 50px;
+  color: white;
+  width: 100%;
+}
+
+.hero-section h1 span {
+  color: #34d399; /* green */
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.btn {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.hero-btn {
+  padding: 14px 28px;
+  border-radius: 35px;
+  background: #10b981;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: #0e9f73;
+}
+
+.normal-btn {
+  padding: 14px 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 35px;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.normal-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ✅ Desktop/Laptop (above 1000px) — keep stacked layout */
+.hero-image {
+  position: relative;
+  width: 50%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-image img {
+  width: 410px;
+  border-radius: 16px;
+  position: absolute; /* stacked */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-image img:hover {
+  border: 2px solid #10B981;
+  transform: translateY(-5px);
+}
+
+/* stacked positions */
+.img1 {
+  top: -130px;
+  left: 40px;
+  z-index: 3;
+}
+
+.img2 {
+  top: -160px;
+  right: 20px;
+  z-index: 2;
+}
+
+.img3 {
+  top: -190px;
+  right: -80px;
+  z-index: 1;
+}
+
+/* ✅ Tablet/Mobile (below 1000px) — images move below text */
+@media (max-width: 1000px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .inner-cont {
+    width: 100%;
+  }
+
+  .hero-image {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: static; /* no stacking */
+  }
+
+  .hero-image img {
+    position: static; /* no absolute positions */
+    width: 30%;
+    min-width: 220px;
+    border-radius: 12px;
+  }
+
+  /* reset positions */
+  .img1,
+  .img2,
+  .img3 {
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+    .hero-section {
+    padding: 80px 30px;
+  }
+
+  .hero-section h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .btn {
+    justify-content: center;
+  }
+
+  .hero-btn,
+  .normal-btn {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 30px;
+  }
+
+  .hero-section h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+    width: 100%;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .btn {
+    justify-content: center;
+  }
+
+  .hero-btn,
+  .normal-btn {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+  }
+}
+
+/* ✅ Small mobile (≤525px) — show only 1 image */
+@media (max-width: 525px) {
+  .hero-image {
+    width: 100%;
+    margin-top: 30px; /* below button */
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-image img {
+    width: 260px;
+    border-radius: 12px;
+    position: static; /* keep normal flow */
+    
+    /* 👇 Animation from bottom */
+    opacity: 0;
+    transform: translateY(100px);
+    animation: slideUp 0.8s ease-out forwards;
+  }
+
+  /* hide extra images */
+  .img2,
+  .img3 {
+    display: none;
+  }
+
+  .hero-section h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: white;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+    color: #d1d5db;
+    line-height: 1.2;
+  }
+}
+
+/* 🔥 Keyframes for bottom-to-top animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

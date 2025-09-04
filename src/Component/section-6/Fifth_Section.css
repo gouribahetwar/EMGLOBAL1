@@ -1,0 +1,134 @@
+
+.Choose-Tier {
+  margin-top: 60px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.Choose-Tier h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+.Choose-Tier p {
+  font-size: 18px;
+  margin-top: 15px;
+  color: #4B5563;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.Choose-Tier a {
+  margin-bottom: 60px;
+  display: inline-block;
+}
+
+/* Card Section (GRID like .cards) */
+.Card-Tier {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* ✅ Responsive grid */
+  gap: 25px;
+  padding: 0 70px;
+  margin-top: 60px;
+  margin-bottom: 50px;
+}
+
+/* Card styling */
+.Card-Tier div {
+  
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0.5px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.Card-Tier div:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Individual Card styles */
+.basic-cardd {
+  background: #F3F4F6;
+  border: 1px solid #E5E7EB;
+}
+
+.silver-cardd {
+  background: #E5E7EB;
+  color: #111827;
+  border: 2px solid #C0C0C0;
+}
+
+.gold-cardd {
+  background: #FEF9C3;
+  border: 2px solid #FACC15;
+}
+
+.plat-cardd {
+  background: #0f1825;
+}
+
+.plat-cardd-color {
+  color: #acb3be;
+}
+
+/* Card Content */
+.card-h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #111827;
+}
+
+.card-p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #34d399;
+  margin-bottom: 10px;
+}
+
+/* ✅ Responsive Tweaks */
+@media (max-width: 768px) {
+  .Choose-Tier h1 {
+    font-size: 28px;
+  }
+  .Choose-Tier p {
+    font-size: 16px;
+  }
+  .Card-Tier {
+    padding: 0 20px;
+    gap: 20px;
+    margin-top: 2px;
+    overflow-x: hidden;
+  }
+ 
+}
+
+@media (max-width: 400px) {
+  .Card-Tier {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding: 0 10px;
+    gap: 20px;
+    
+  }
+
+  .Choose-Tier h1 {
+    font-size: 24px;
+  }
+
+  .Choose-Tier p {
+    font-size: 14px;
+  }
+
+  .card-h3 {
+    font-size: 1.2rem;
+  }
+
+  .card-p {
+    font-size: 1rem;
+  }
+}
